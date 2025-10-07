@@ -1,0 +1,252 @@
+@use "sass:color";
+
+
+$slate-900: #0f172a;
+$slate-800: #1f2937;
+$slate-700: #334155;
+$slate-600: #475569;
+$slate-500: #64748b;
+$slate-400: #94a3b8;
+$slate-300: #cbd5e1;
+$slate-200: #e2e8f0;
+$slate-100: #f1f5f9;
+$sky-600:   #0284c7;
+$sky-400:   #38bdf8;
+
+$radius-md: 12px;
+$radius-lg: 28px;
+
+
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1536px;
+
+@mixin up($w) {
+  @media (min-width: $w) { @content; }
+}
+
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  color: $slate-900;
+  background: #fff;
+}
+
+a { color: $sky-600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+
+.auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+
+  &__container {
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+
+    @include up($bp-sm) { padding: 24px; }
+    @include up($bp-lg) { padding: 40px; }
+  }
+
+  &__grid {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    @include up($bp-lg) {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+  }
+
+  &__col { width: 100%; }
+
+  &__form {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+
+    @include up($bp-lg) { margin-left: 0; }
+
+    form { margin-top: 8px; }
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    margin: 0 0 8px;
+
+    @include up($bp-sm) { font-size: 30px; }
+  }
+
+  &__wave { display: inline-block; transform: translateY(2px); }
+
+  &__desc {
+    color: $slate-600;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 8px 0 24px;
+  }
+
+  &__label {
+    display: block;
+    color: $slate-700;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 14px 0 8px;
+  }
+
+  &__forgot {
+    text-align: right;
+    margin: 6px 0 16px;
+
+    a { font-size: 12px; color: $sky-600; }
+  }
+
+  &__bottom {
+    margin-top: 20px;
+    font-size: 13px;
+    color: $slate-600;
+
+    a { color: $sky-600; font-weight: 600; }
+  }
+
+  &__copy {
+    margin-top: 48px;
+    font-size: 11px;
+    color: $slate-400;
+  }
+
+
+  &__col--art {
+    .art {
+      border-radius: $radius-lg;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -15px rgba(2, 6, 23, 0.25);
+      outline: 1px solid rgba(0, 0, 0, 0.08);
+
+      img {
+        width: 100%;
+        height: 320px;         /* mobile */
+        object-fit: cover;
+
+        @include up($bp-sm) { height: 420px; }
+        @include up($bp-md) { height: 480px; }
+        @include up($bp-lg) { height: 620px; }
+        @include up($bp-xl) { height: 680px; }
+        @include up($bp-2xl) { height: 720px; }
+      }
+    }
+  }
+}
+
+
+.field {
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: $radius-md;
+    border: 1px solid transparent;
+    background: $slate-100;
+    color: $slate-900;
+    font-size: 14px;
+    outline: none;
+    transition:
+      border-color .15s ease,
+      box-shadow .15s ease,
+      background .15s ease;
+
+    &::placeholder { color: $slate-400; }
+
+    &:focus {
+      background: #fff;
+      border-color: $sky-400;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, .25); // $sky-400
+    }
+  }
+}
+
+
+.btn {
+  user-select: none;
+  cursor: pointer;
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: $radius-md;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background .15s ease, box-shadow .15s ease, color .15s ease;
+
+  &--primary {
+    color: #fff;
+    background: $slate-800;
+
+    // dùng color.scale thay vì darken() để tránh lỗi và theo API mới
+    &:hover  { background: color.scale($slate-800, $lightness: -6%); }
+    &:active { background: color.scale($slate-800, $lightness: -10%); }
+  }
+
+  &--oauth {
+    background: $slate-100;
+    color: $slate-800;
+    font-weight: 500;
+
+    img { width: 18px; height: 18px; display: block; }
+
+    &:hover  { background: $slate-200; }
+    &:active { background: color.scale($slate-200, $lightness: -6%); }
+  }
+}
+
+
+.divider {
+  position: relative;
+  margin: 22px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1 1 0%;
+    height: 1px;
+    background: $slate-200;
+  }
+
+  span {
+    font-size: 12px;
+    color: $slate-500;
+    white-space: nowrap;
+  }
+}
+
+
+.auth__form .btn--primary { margin-top: 6px; }
+.auth__form .btn--oauth + .btn--oauth { margin-top: 12px; }
